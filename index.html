@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>#SportsVoiceAward</title>
+<style>
+  :root{
+    --bg:#3aa8ff;
+    --panel:#cdeaff;
+    --card:#bfe4ff;
+    --ink:#0b2a45;
+    --ink-soft:#3e6685;
+    --pink:#fe2c55;
+    --lilac:#b9a9e6;
+    --white:#ffffff;
+    --green:#22c55e;
+    --shadow:0 10px 30px rgba(9,40,69,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#0b2a45}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;
+  }
+  .phone{
+    max-width:430px;margin:0 auto;min-height:100vh;position:relative;
+    background:linear-gradient(180deg,#2b6fb0 0%, #3aa8ff 22%, #5cc0ff 46%, #bfe4ff 60%, #d6efff 100%);
+    overflow:hidden;
+  }
+
+  /* Top bar */
+  .topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 16px 8px;color:#eaf6ff}
+  .back{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16);
+    display:grid;place-items:center;font-size:20px;color:#fff;text-decoration:none;backdrop-filter:blur(4px)}
+  .top-actions{display:flex;align-items:center;gap:18px;font-weight:600;font-size:16px}
+  .top-actions a{color:#eaf6ff;text-decoration:none}
+  .voice-mark{position:relative;font-style:italic;color:#ffd6de;font-weight:700}
+  .voice-mark::after{content:"";position:absolute;left:-4px;right:-6px;bottom:-4px;height:8px;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='10'><path d='M2 6 Q15 1 30 6 T58 5' fill='none' stroke='%23fe2c55' stroke-width='2.5' stroke-linecap='round'/></svg>") no-repeat center/contain}
+
+  /* Hero */
+  .hero{position:relative;height:330px;display:grid;place-items:center;margin-top:-6px}
+  .hero .glow{position:absolute;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.35),rgba(255,255,255,0) 62%);top:-30px}
+  .hero svg{position:relative;z-index:2;width:280px;height:auto;filter:drop-shadow(0 22px 26px rgba(6,30,55,.35))}
+
+  /* Title */
+  .title-wrap{text-align:center;padding:4px 22px 0}
+  .hashtag{font-size:clamp(30px,9.2vw,42px);font-weight:800;letter-spacing:-1.2px;color:#0b2a45;line-height:1.02;white-space:nowrap}
+  .subtitle{margin-top:10px;font-size:18px;color:#123a5c;font-weight:500}
+
+  /* Timeline */
+  .timeline{display:flex;gap:8px;padding:22px 14px 6px;align-items:stretch}
+  .pill{flex:1;border-radius:16px;padding:14px 12px;color:#fff;box-shadow:var(--shadow);position:relative}
+  .pill h4{font-size:15px;font-weight:800;line-height:1.15}
+  .pill span{display:block;margin-top:8px;font-size:12.5px;opacity:.95;font-weight:600}
+  .pill.active{background:var(--pink);transform:scale(1.04);z-index:2}
+  .pill.active::after{content:"";position:absolute;right:14px;bottom:-8px;width:16px;height:16px;
+    background:var(--pink);transform:rotate(45deg);border-radius:3px}
+  .pill.dim{background:var(--lilac)}
+  .pill.dim.two{background:#b3a4e0}
+  .pill.dim.three{background:#c3b6ea}
+
+  /* Rewards */
+  .rewards{background:linear-gradient(180deg,#d6efff,#cdeaff);margin:18px 12px 0;border-radius:22px;
+    padding:20px 16px 26px;box-shadow:0 -4px 20px rgba(9,40,69,.06)}
+  .rewards h2{font-size:24px;font-weight:800;color:#0b2a45}
+  .rewards .learn{margin-top:6px;color:#6d8aa3;font-size:15px;display:flex;align-items:center;gap:6px}
+  .rewards .learn .q{width:18px;height:18px;border-radius:50%;border:1.6px solid #9fb6c9;
+    display:inline-grid;place-items:center;font-size:11px;color:#7b95a9}
+
+  .prizes{display:flex;gap:12px;overflow-x:auto;padding:18px 2px 4px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .prizes::-webkit-scrollbar{height:0}
+  .prize{flex:0 0 46%;background:#b7e0ff;border-radius:16px;padding:14px 12px 16px;text-align:center;
+    scroll-snap-align:start;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+  .prize .rank{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:14px;
+    padding:5px 16px;border-radius:12px;box-shadow:0 6px 12px rgba(254,44,85,.35)}
+  .prize .cash{font-size:40px;line-height:1;margin:16px 0 14px}
+  .prize .line{font-size:12.5px;color:#123a5c;font-weight:600;line-height:1.5}
+  .prize .line b{color:#0b2a45}
+
+  /* How to join */
+  .how{margin:22px 14px 0}
+  .how h3{font-size:19px;font-weight:800;color:#0b2a45;padding-left:4px}
+  .steps{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+  .step{background:rgba(255,255,255,.7);border-radius:16px;padding:14px 14px;display:flex;gap:12px;align-items:flex-start}
+  .step .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;font-weight:800;
+    display:grid;place-items:center;font-size:15px}
+  .step p{font-size:14px;color:#1c405f;line-height:1.4}
+  .step p b{color:#0b2a45}
+
+  .terms{margin:20px 16px 0;font-size:12px;color:#4a6d88;line-height:1.6}
+
+  /* CTA */
+  .cta-wrap{position:sticky;bottom:0;padding:16px 16px 22px;
+    background:linear-gradient(180deg,rgba(214,239,255,0),#d6efff 40%)}
+  .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;cursor:pointer;
+    background:var(--pink);color:#fff;font-size:18px;font-weight:800;padding:16px;border-radius:16px;
+    box-shadow:0 12px 26px rgba(254,44,85,.4);transition:background .25s ease, box-shadow .25s ease}
+  .cta:active{transform:translateY(1px)}
+  .cta.done{background:var(--green);box-shadow:0 12px 26px rgba(34,197,94,.4);cursor:default}
+  .cta .check{width:26px;height:26px;flex:0 0 26px}
+  .cta .check circle{fill:rgba(255,255,255,.22)}
+  .cta .check path{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .45s ease .05s}
+  .cta.done .check path{stroke-dashoffset:0}
+  .hidden{display:none}
+  /* gold coin used in place of the $ sign */
+  .coin{display:inline-block;width:.92em;height:.92em;border-radius:50%;vertical-align:-.08em;
+    margin-right:.14em;
+    background:radial-gradient(circle at 34% 28%,#fff3bf 0%,#ffd85e 34%,#f4b41f 62%,#c8860f 100%);
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),inset 0 -2px 3px rgba(150,90,0,.35),0 1px 2px rgba(120,80,0,.4);
+    position:relative}
+  .coin::after{content:"";position:absolute;inset:18%;border-radius:50%;
+    box-shadow:inset 0 0 0 1px rgba(150,95,5,.45)}
+  .foot{text-align:center;font-size:11px;color:#5d7d95;padding:0 0 26px}
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <div class="topbar">
+    <a class="back" href="#" aria-label="Geri">‹</a>
+    <div class="top-actions">
+      <a href="#">Paylaş</a>
+      <a href="#" class="voice-mark">Voice</a>
+      <a href="#how">Kurallar</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="glow"></div>
+    <!-- Realistic soccer ball with headphones + mic -->
+    <svg viewBox="0 0 260 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kulaklıklı futbol topu">
+      <defs>
+        <radialGradient id="ball" cx="38%" cy="32%" r="75%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="55%" stop-color="#f1f3f6"/>
+          <stop offset="82%" stop-color="#d3d9e0"/>
+          <stop offset="100%" stop-color="#aeb7c2"/>
+        </radialGradient>
+        <radialGradient id="hi" cx="35%" cy="28%" r="40%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity=".85"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="cupL" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff5c7a"/><stop offset="1" stop-color="#e01840"/>
+        </linearGradient>
+      </defs>
+
+      <!-- desk / mixer -->
+      <ellipse cx="130" cy="236" rx="112" ry="22" fill="#7ea9c9"/>
+      <ellipse cx="130" cy="230" rx="102" ry="18" fill="#c2dbec"/>
+
+      <!-- headphone band -->
+      <path d="M40 132 A90 90 0 0 1 220 132" fill="none" stroke="#141419" stroke-width="17" stroke-linecap="round"/>
+      <path d="M40 132 A90 90 0 0 1 220 132" fill="none" stroke="#3a3a44" stroke-width="6" stroke-linecap="round" opacity=".7" transform="translate(0,-3)"/>
+
+      <!-- ball sphere -->
+      <circle cx="130" cy="136" r="72" fill="url(#ball)" stroke="#9aa3af" stroke-width="1.5"/>
+
+      <!-- pentagon/hexagon panels (truncated icosahedron look) -->
+      <g stroke="#0e0f13" stroke-width="2.2" stroke-linejoin="round">
+        <!-- center black pentagon -->
+        <polygon points="130,116 151,131 143,156 117,156 109,131" fill="#16171c"/>
+        <!-- seams from center pentagon outward -->
+        <path d="M130,116 L130,92" fill="none"/>
+        <path d="M151,131 L173,120" fill="none"/>
+        <path d="M143,156 L157,178" fill="none"/>
+        <path d="M117,156 L103,178" fill="none"/>
+        <path d="M109,131 L87,120" fill="none"/>
+        <!-- upper-left black pentagon (partial) -->
+        <polygon points="78,96 100,90 112,108 100,127 80,122" fill="#16171c"/>
+        <!-- upper-right black pentagon (partial) -->
+        <polygon points="182,96 160,90 148,108 160,127 180,122" fill="#16171c"/>
+        <!-- bottom black pentagon -->
+        <polygon points="112,182 148,182 156,204 130,220 104,204" fill="#16171c"/>
+        <!-- outer seams to rim -->
+        <path d="M100,90 L104,66" fill="none"/>
+        <path d="M160,90 L156,66" fill="none"/>
+        <path d="M80,122 L58,128" fill="none"/>
+        <path d="M180,122 L202,128" fill="none"/>
+        <path d="M104,204 L88,196" fill="none"/>
+        <path d="M156,204 L172,196" fill="none"/>
+        <path d="M130,220 L130,208" fill="none"/>
+      </g>
+
+      <!-- glossy highlight -->
+      <ellipse cx="108" cy="112" rx="46" ry="34" fill="url(#hi)"/>
+
+      <!-- TikTok note logo badge on center pentagon -->
+      <g transform="translate(130,136)">
+        <path d="M-2 -9 a6 6 0 1 0 6 6 V-9 h7 v-5 h-9 z" fill="#25f4ee"/>
+        <path d="M0 -9 a6 6 0 1 0 6 6 V-9 h7 v-5 h-9 z" fill="#fe2c55" transform="translate(1.5,1.5)"/>
+        <path d="M-1 -9 a6 6 0 1 0 6 6 V-9 h7 v-5 h-9 z" fill="#ffffff"/>
+      </g>
+
+      <!-- ear cups -->
+      <rect x="24" y="112" width="36" height="54" rx="15" fill="#141419"/>
+      <rect x="28" y="118" width="28" height="42" rx="12" fill="url(#cupL)"/>
+      <rect x="200" y="112" width="36" height="54" rx="15" fill="#141419"/>
+      <rect x="204" y="118" width="28" height="42" rx="12" fill="url(#cupL)"/>
+
+      <!-- mic boom -->
+      <path d="M56 156 q42 66 100 62" fill="none" stroke="#141419" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="150" cy="216" r="13" fill="#26262f"/>
+      <circle cx="150" cy="216" r="9" fill="#50505c"/>
+      <circle cx="146" cy="212" r="3" fill="#8b8b96"/>
+    </svg>
+  </div>
+
+  <div class="title-wrap">
+    <div class="hashtag">#SportsVoiceAward</div>
+    <div class="subtitle">Spor Sesini Paylaş ve <span class="coin"></span>125K'ya kadar kazan</div>
+  </div>
+
+  <div class="timeline">
+    <div class="pill active">
+      <h4>Katılım</h4>
+      <span>16 Haz – 30 Tem</span>
+    </div>
+    <div class="pill dim two">
+      <h4>Kazanan Seçimi</h4>
+      <span>30 Tem – 3 Ağu</span>
+    </div>
+    <div class="pill dim three">
+      <h4>Kazanan Vitrini</h4>
+      <span>3 Ağu – 7 Ağu</span>
+    </div>
+  </div>
+
+  <div class="rewards">
+    <h2><span class="coin"></span>125.000 nakit ödüle kadar kazan</h2>
+    <div class="learn">Ödüller hakkında daha fazla bilgi <span class="q">?</span></div>
+
+    <div class="prizes">
+      <div class="prize">
+        <span class="rank">1. Sıra</span>
+        <div class="cash">🏆</div>
+        <div class="line"><b>8+ gönderi</b><br><span class="coin"></span>125.000 nakit</div>
+      </div>
+      <div class="prize">
+        <span class="rank">2. Sıra</span>
+        <div class="cash">🎁</div>
+        <div class="line"><b>6+ gönderi</b><br><span class="coin"></span>40.000 nakit</div>
+      </div>
+      <div class="prize">
+        <span class="rank">3. Sıra</span>
+        <div class="cash">🛍️</div>
+        <div class="line"><b>5+ gönderi</b><br><span class="coin"></span>25.000 nakit</div>
+      </div>
+      <div class="prize">
+        <span class="rank">4. Sıra</span>
+        <div class="cash">🛒</div>
+        <div class="line"><b>4+ gönderi</b><br><span class="coin"></span>10.000 nakit</div>
+      </div>
+    </div>
+
+    <div class="how" id="how">
+      <h3>Nasıl katılınır</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="n">1</div>
+          <p><b>Spor anını çek.</b> Maç yorumu, gol analizi, stat coşkusu ya da cesur tahminin — kendi sesinle konuş.</p>
+        </div>
+        <div class="step">
+          <div class="n">2</div>
+          <p><b>Açıklamana</b> <b>#SportsVoiceAward</b> <b>etiketini ekle</b> ve katılım döneminde paylaş.</p>
+        </div>
+        <div class="step">
+          <div class="n">3</div>
+          <p><b>Paylaş ve izlenmeni artır.</b> Ne kadar çok kaliteli video paylaşırsan, sıralamada o kadar yükselir ve ödülün o kadar büyür.</p>
+        </div>
+        <div class="step">
+          <div class="n">4</div>
+          <p><b>Sonuçları bekle.</b> Kazananlar, turnuvanın en iyi seslerini öne çıkaran Vitrin'de duyurulur.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="terms">
+      Katılarak hesabının kurallara uygun olduğunu ve Topluluk Kurallarına uyduğunu
+      onaylar, Hizmet Şartları'nı, Gizlilik Politikası'nı ve Ödül Politikası'nı kabul edersin.
+      Ödüller, resmi yarışma kurallarına göre ödenir.
+    </p>
+
+    <div class="cta-wrap">
+      <button class="cta" id="joinBtn" type="button" onclick="joinContest()">
+        <svg class="check hidden" viewBox="0 0 26 26" aria-hidden="true">
+          <circle cx="13" cy="13" r="12"/>
+          <path d="M7 13.5 L11 17.5 L19 8.5"/>
+        </svg>
+        <span id="joinLabel">Katıl</span>
+      </button>
+      <div class="foot">#SportsVoiceAward · 16 Haz – 7 Ağu</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function joinContest(){
+    var btn=document.getElementById('joinBtn');
+    if(btn.classList.contains('done')) return;
+    btn.classList.add('done');
+    btn.querySelector('.check').classList.remove('hidden');
+    document.getElementById('joinLabel').textContent="Katıldın!";
+  }
+</script>
+</body>
+</html>
